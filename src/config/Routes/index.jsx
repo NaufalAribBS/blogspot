@@ -5,7 +5,7 @@ import {
   Routes as RouterRoutes,
   Route,
 } from "react-router-dom";
-import { Home, Login, Register } from "../../pages";
+import { Login, MainApp, Register } from "../../pages";
 
 export function Routes() {
   return (
@@ -13,7 +13,7 @@ export function Routes() {
       <RouterRoutes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<MainApp />} />
       </RouterRoutes>
     </Router>
   );

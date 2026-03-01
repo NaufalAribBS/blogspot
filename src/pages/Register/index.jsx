@@ -1,7 +1,7 @@
 import React from "react";
 import "./register.scss";
 import { RegisterBg } from "../../assets";
-import { Input } from "../../components";
+import { Button, Gap, Input, Link } from "../../components";
 
 export function Register() {
   return (
@@ -12,8 +12,14 @@ export function Register() {
       <div className="right">
         <p className="tittle">Register</p>
         <Input label="Full Name" placeholder="Full Name" />
+        <Gap height={18} />
         <Input label="Email" placeholder="Email" />
+        <Gap height={18} />
         <Input label="Password" placeholder="Password" />
+        <Gap height={50} />
+        <Button tittle="Register" />
+        <Gap height={100} />
+        <Link tittle="Kembali ke Login" />
       </div>
     </div>
   );

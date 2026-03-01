@@ -20,6 +20,10 @@
   background-color: white;
   height: 100%;
   padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
   .tittle {
     font-size: 20px;
     font-weight: bold;

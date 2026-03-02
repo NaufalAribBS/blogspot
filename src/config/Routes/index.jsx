@@ -13,7 +13,7 @@ export function Routes() {
       <RouterRoutes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/" element={<MainApp />} />
+        <Route path="/*" element={<MainApp />} />
       </RouterRoutes>
     </Router>
   );

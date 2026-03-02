@@ -7,19 +7,21 @@ import {
 import CreateBlog from "../CreateBlog";
 import DetailBLog from "../DetailBlog";
 import Home from "../Home";
+import { Footer, Header } from "../../components";
+import "./mainApp.scss";
 
 const MainApp = () => {
   return (
-    <div>
-      <p>Header</p>
-      <Router>
+    <div className="main-app-wrapper">
+      <Header />
+      <div className="content-wrapper">
         <RouterRoutes>
           <Route path="/create-blog" element={<CreateBlog />} />
           <Route path="/detail-blog" element={<DetailBLog />} />
-          <Route path="/" element={<Home />} />
+          <Route index element={<Home />} />
         </RouterRoutes>
-      </Router>
-      <p>Footer</p>
+      </div>
+      <Footer />
     </div>
   );
 };

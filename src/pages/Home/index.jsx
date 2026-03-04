@@ -1,9 +1,26 @@
 import React from "react";
+import { BlogItem, Button, Gap } from "../../components";
+import "./home.scss";
 
 const Home = () => {
   return (
-    <div>
-      <p>Home page</p>
+    <div className="home-page-wrapper">
+      <div className="create-wrapper">
+        <Button tittle="create blog" />
+      </div>
+      <Gap height={20} />
+      <div className="content-wrapper">
+        <BlogItem />
+        <BlogItem />
+        <BlogItem />
+        <BlogItem />
+      </div>
+      <div className="pagination">
+        <Button tittle="Previous" />
+        <Gap width={20} />
+        <Button tittle="Next" />
+      </div>
+      <Gap height={20} />
     </div>
   );
 };

@@ -1,5 +1,4 @@
 import React from "react";
-import { RegisterBg } from "../../../assets";
 import "./blogItem.scss";
 import { useNavigate } from "react-router-dom";
 import { Button, Gap } from "../../atoms";

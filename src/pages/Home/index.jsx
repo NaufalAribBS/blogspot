@@ -7,16 +7,26 @@ import axios from "axios";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { setDataBlog } from "../../config/redux/action";
+import { useState } from "react";
 
 const Home = () => {
-  const { dataBlog } = useSelector((state) => state.homeReducer);
+  const [counter, setCounter] = useState(1);
+  const { dataBlog, page } = useSelector((state) => state.homeReducer);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    dispatch(setDataBlog);
-  }, [dispatch]);
-
   const navigate = useNavigate();
+
+  useEffect(() => {
+    dispatch(setDataBlog(counter));
+  }, [dispatch, counter]);
+
+  const previous = () => {
+    setCounter((prev) => (prev <= 1 ? 1 : prev - 1));
+  };
+
+  const next = () => {
+    setCounter((prev) => (prev >= page.totalPage ? page.totalPage : prev + 1));
+  };
   return (
     <div className="home-page-wrapper">
       <div className="create-wrapper">
@@ -38,9 +48,11 @@ const Home = () => {
         })}
       </div>
       <div className="pagination">
-        <Button tittle="Previous" />
+        <Button tittle="Previous" onClick={previous} />
         <Gap width={20} />
-        <Button tittle="Next" />
+        <p className="text-page">{page.currentPage}/{page.totalPage}</p>
+        <Gap width={20} />
+        <Button tittle="Next" onClick={next} />
       </div>
       <Gap height={20} />
     </div>

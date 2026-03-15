@@ -3,7 +3,6 @@ import { BlogItem, Button, Gap } from "../../components";
 import "./home.scss";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import axios from "axios";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { setDataBlog } from "../../config/redux/action";
@@ -43,6 +42,7 @@ const Home = () => {
               body={blog.body}
               name={blog.author.name}
               date={blog.createdAt}
+              _id={blog._id}
             />
           );
         })}
@@ -50,7 +50,9 @@ const Home = () => {
       <div className="pagination">
         <Button tittle="Previous" onClick={previous} />
         <Gap width={20} />
-        <p className="text-page">{page.currentPage}/{page.totalPage}</p>
+        <p className="text-page">
+          {page.currentPage}/{page.totalPage}
+        </p>
         <Gap width={20} />
         <Button tittle="Next" onClick={next} />
       </div>

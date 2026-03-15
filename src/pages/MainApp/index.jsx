@@ -17,7 +17,7 @@ const MainApp = () => {
       <div className="content-wrapper">
         <RouterRoutes>
           <Route path="/create-blog" element={<CreateBlog />} />
-          <Route path="/detail-blog" element={<DetailBLog />} />
+          <Route path="/detail-blog/:id" element={<DetailBLog />} />
           <Route index element={<Home />} />
         </RouterRoutes>
       </div>

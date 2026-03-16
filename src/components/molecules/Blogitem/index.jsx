@@ -5,7 +5,7 @@ import { Button, Gap } from "../../atoms";
 
 const BlogItem = (props) => {
   const navigate = useNavigate();
-  const { image, name, date, tittle, body, _id } = props;
+  const { image, name, date, tittle, body, _id, onDeletee } = props;
   return (
     <div className="blog-item">
       <img className="image-thumb" src={image} alt="post" />
@@ -14,9 +14,12 @@ const BlogItem = (props) => {
           <p className="tittle">{tittle}</p>
           <div className="edit-wrapper">
             <p className="edit" onClick={() => navigate(`/create-blog/${_id}`)}>
-              edit
-            </p>{" "}
-            | <p className="delete">Delete</p>
+              Edit
+            </p>
+            |{" "}
+            <p className="delete" onClick={() => onDeletee(_id)}>
+              Delete
+            </p>
           </div>
         </div>
         <p className="author">

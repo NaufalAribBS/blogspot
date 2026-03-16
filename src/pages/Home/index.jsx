@@ -7,6 +7,9 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { setDataBlog } from "../../config/redux/action";
 import { useState } from "react";
+import { confirmAlert } from "react-confirm-alert"; // Import
+import "react-confirm-alert/src/react-confirm-alert.css"; // Import css
+import axios from "axios";
 
 const Home = () => {
   const [counter, setCounter] = useState(1);
@@ -26,6 +29,31 @@ const Home = () => {
   const next = () => {
     setCounter((prev) => (prev >= page.totalPage ? page.totalPage : prev + 1));
   };
+
+  const confirmDelete = (id) => {
+    confirmAlert({
+      title: "Confirm to delete",
+      message: "Apakah anda yakin ingin menghapus postingan ini?",
+      buttons: [
+        {
+          label: "Ya",
+          onClick: () => {
+            axios
+              .delete(`http://localhost:4000/v1/blog/post/${id}`)
+              .then((res) => {
+                console.log("success delet", res.data);
+                dispatch(setDataBlog(counter));
+              })
+              .catch((err) => console.log("error", err));
+          },
+        },
+        {
+          label: "No",
+          onClick: () => console.log("User tidak setuju"),
+        },
+      ],
+    });
+  };
   return (
     <div className="home-page-wrapper">
       <div className="create-wrapper">
@@ -43,6 +71,7 @@ const Home = () => {
               name={blog.author.name}
               date={blog.createdAt}
               _id={blog._id}
+              onDeletee={confirmDelete}
             />
           );
         })}
